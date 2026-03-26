@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fraction Comparison Practice — Approach B</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="background-glow"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Approach B</p>
+        <h1>Fraction comparison practice</h1>
+      </div>
+      <button id="restartTop" class="ghost-button" type="button">Restart</button>
+    </header>
+
+    <main class="app-card">
+      <section id="screenStart" class="screen active" aria-labelledby="startTitle">
+        <div class="start-layout">
+          <div class="start-copy">
+            <p class="mini-label">Student practice</p>
+            <h2 id="startTitle">Build confidence one comparison at a time</h2>
+            <p class="lead">
+              Work through a short set of fraction comparison questions. If you get stuck, you’ll get a quick visual explanation to help you understand the answer and keep going.
+            </p>
+            <ul class="feature-list">
+              <li>Choose the greater fraction one question at a time</li>
+              <li>Get short hints and visual support when you need it</li>
+              <li>Track your progress as you go</li>
+              <li>Finish with a quick summary of how you did</li>
+            </ul>
+            <div class="actions-row">
+              <button id="startSession" class="primary-button" type="button">Start practice</button>
+            </div>
+          </div>
+
+          <aside class="side-stack">
+            <section class="panel">
+              <p class="mini-label">Learning buddies</p>
+              <h3>Mathematicians</h3>
+              <div class="buddy-list">
+                <article class="buddy-card">
+                  <div class="portrait" aria-hidden="true">
+                    <svg viewBox="0 0 96 96" fill="none">
+                      <circle cx="48" cy="28" r="16" />
+                      <path d="M26 90c3-18 11-28 22-28s19 10 22 28" />
+                      <path d="M30 25c2-10 10-16 18-16 9 0 17 6 18 16" />
+                      <path d="M38 46c5 4 15 4 20 0" />
+                    </svg>
+                  </div>
+                  <div>
+                    <strong>Euclid</strong>
+                    <span>Helps you notice structure and compare step by step.</span>
+                  </div>
+                </article>
+                <article class="buddy-card">
+                  <div class="portrait" aria-hidden="true">
+                    <svg viewBox="0 0 96 96" fill="none">
+                      <circle cx="48" cy="30" r="16" />
+                      <path d="M29 92c3-19 10-28 19-28 10 0 17 9 20 28" />
+                      <path d="M28 30c5-15 16-22 20-22 9 0 18 6 20 22" />
+                      <path d="M36 48c6 4 18 4 24 0" />
+                    </svg>
+                  </div>
+                  <div>
+                    <strong>Hypatia</strong>
+                    <span>Encourages clear thinking and explains ideas in a simple way.</span>
+                  </div>
+                </article>
+                <article class="buddy-card">
+                  <div class="portrait" aria-hidden="true">
+                    <svg viewBox="0 0 96 96" fill="none">
+                      <circle cx="48" cy="29" r="16" />
+                      <path d="M29 92c2-17 10-29 19-29 10 0 18 12 20 29" />
+                      <path d="M32 21c6-8 20-10 28-2" />
+                      <path d="M35 48c7 5 19 5 26 0" />
+                    </svg>
+                  </div>
+                  <div>
+                    <strong>Fibonacci</strong>
+                    <span>Helps you spot patterns that make tricky questions easier.</span>
+                  </div>
+                </article>
+              </div>
+              <p class="panel-copy">These mathematicians are here as quiet study companions while you practise.</p>
+            </section>
+
+            <section class="panel soft-panel">
+              <p class="mini-label">How this works</p>
+              <h3>Simple, private and supportive</h3>
+              <ul class="plain-list">
+                <li>You answer one comparison at a time</li>
+                <li>The practice adjusts quietly as you go</li>
+                <li>Mistakes lead to help, not punishment</li>
+                <li>Your summary shows where progress is happening</li>
+              </ul>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section id="screenPractice" class="screen" aria-labelledby="practiceTitle">
+        <div class="practice-layout">
+          <div class="practice-main">
+            <div class="practice-header">
+              <div>
+                <p class="mini-label">Current session</p>
+                <h2 id="practiceTitle">Choose the greater fraction</h2>
+              </div>
+              <div class="status-row">
+                <div class="status-chip">
+                  <span>Streak</span>
+                  <strong id="streakValue">0</strong>
+                </div>
+                <div class="status-chip">
+                  <span>Completed</span>
+                  <strong id="completedValue">0 / 12</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="progress-wrap" aria-label="Session progress">
+              <div id="progressBar" class="progress-bar"></div>
+            </div>
+
+            <article class="question-card">
+              <div class="question-meta">
+                <span id="typeBadge" class="type-badge">Mixed practice</span>
+                <span id="questionCounter" class="question-counter">Problem 1</span>
+              </div>
+
+              <p class="question-prompt">Which fraction is greater?</p>
+              <div class="answer-grid" role="group" aria-label="Fraction comparison options">
+                <button id="optionLeft" class="answer-button" type="button"></button>
+                <button id="optionRight" class="answer-button" type="button"></button>
+              </div>
+            </article>
+
+            <article id="feedbackCard" class="feedback-card hidden" aria-live="polite">
+              <div class="feedback-head">
+                <div>
+                  <p id="feedbackTag" class="mini-label">Coaching</p>
+                  <h3 id="feedbackTitle">Let’s look at a helpful way to compare these.</h3>
+                </div>
+                <span id="feedbackTone" class="feedback-tone"></span>
+              </div>
+
+              <div class="feedback-grid">
+                <div>
+                  <p id="feedbackBody" class="feedback-body"></p>
+                  <p id="feedbackNote" class="feedback-note"></p>
+                </div>
+                <div id="visualWrap" class="visual-wrap"></div>
+              </div>
+
+              <div class="actions-row feedback-actions">
+                <button id="continueButton" class="primary-button" type="button">Continue</button>
+              </div>
+            </article>
+          </div>
+
+          <aside class="practice-side">
+            <section class="panel support-panel">
+              <p class="mini-label">Study support</p>
+              <h3>Keep going</h3>
+              <p>
+                Work through one comparison at a time. If you get stuck, you’ll get a short explanation to help you understand it and move on.
+              </p>
+              <ul class="plain-list compact-list">
+                <li>One question at a time</li>
+                <li>Quick help when needed</li>
+                <li>Progress you can see</li>
+                <li>A calm space to focus</li>
+              </ul>
+            </section>
+
+            <section class="panel tip-panel">
+              <p class="mini-label">Current reminder</p>
+              <h3 id="tipTitle">Compare the top numbers when the bottom numbers match.</h3>
+              <p id="tipBody">
+                When the denominator is the same, the fraction with the larger numerator is greater because it includes more equal parts.
+              </p>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section id="screenSummary" class="screen" aria-labelledby="summaryTitle">
+        <div class="summary-layout">
+          <div>
+            <p class="mini-label">Session complete</p>
+            <h2 id="summaryTitle">You finished the practice set</h2>
+            <p id="summaryLead" class="lead"></p>
+
+            <div class="summary-stats">
+              <article class="summary-stat">
+                <span>Accuracy</span>
+                <strong id="summaryAccuracy">0%</strong>
+              </article>
+              <article class="summary-stat">
+                <span>Longest streak</span>
+                <strong id="summaryStreak">0</strong>
+              </article>
+              <article class="summary-stat">
+                <span>Improved after support</span>
+                <strong id="summaryImproved">0</strong>
+              </article>
+            </div>
+
+            <div class="actions-row">
+              <button id="restartSummary" class="primary-button" type="button">Try another session</button>
+            </div>
+          </div>
+
+          <aside class="side-stack">
+            <section class="panel">
+              <p class="mini-label">Session readout</p>
+              <h3>What stood out</h3>
+              <div class="readout-row">
+                <span>Strongest area</span>
+                <strong id="strongestType">—</strong>
+              </div>
+              <div class="readout-row">
+                <span>Next useful focus</span>
+                <strong id="needsPractice">—</strong>
+              </div>
+              <div class="readout-row">
+                <span>Session pattern</span>
+                <strong id="sessionPattern">—</strong>
+              </div>
+            </section>
+
+            <section class="panel soft-panel">
+              <p class="mini-label">Takeaway</p>
+              <h3>Progress should feel believable</h3>
+              <p>
+                This summary keeps the tone calm and specific. The goal is to show students that the work is helping, without overstating success or sounding childish.
+              </p>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
